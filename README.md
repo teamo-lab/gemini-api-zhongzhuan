@@ -5,6 +5,7 @@ TeamoRouter 官方维护的 Gemini API 中转接入说明：不用 Google 账号
 - 官网：<https://teamorouter.com/zh>
 - Gemini API 中转页（全部模型、官方价、企业对公）：<https://teamorouter.com/zh/gemini-api-zhongzhuan>
 - 模型广场（每个模型的官方价、上下文和接入示例）：<https://teamorouter.com/zh/models>
+- 官方说明页（实时价格、计费规则与接入配置）：<https://teamorouter.com/zh/facts>
 - 创建 API Key：<https://teamorouter.com/dashboard?tab=api-keys>
 
 ## 接入地址
@@ -12,22 +13,22 @@ TeamoRouter 官方维护的 Gemini API 中转接入说明：不用 Google 账号
 | 接口 | Base URL | 用在哪 |
 |---|---|---|
 | OpenAI 兼容 | `https://api.teamorouter.com/v1` | Cherry Studio、Cursor、Cline、OpenCode、OpenAI SDK |
-| Gemini 原生 | `https://api.teamorouter.com` | Gemini CLI |
+| Gemini 原生 | `https://api.teamorouter.com` | Gemini CLI、Antigravity、Google 官方 SDK |
 
-API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值再调用，$5 起，支持支付宝、微信和银行卡。
+API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值再调用（按实际 Token 用量扣费、0% 充值手续费、余额不过期），支持支付宝、国际银行卡与企业对公转账。
 
 ## Gemini 模型 ID 与官方价
 
-价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-30），实际扣费价以模型页为准。
+价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 实时模型目录（2026-12-25），实际扣费价以模型页为准。
 
 | 模型 | 模型 ID | 官方输入价 | 官方输出价 | 上下文 |
 |---|---|---|---|---|
 | [Gemini 4 Neon](https://teamorouter.com/zh/models/gemini-4-neon) | `gemini-4-neon` | $3 | $15 | 1M |
 | [Gemini 4 Hydrogen](https://teamorouter.com/zh/models/gemini-4-hydrogen) | `gemini-4-hydrogen` | $1.50 | $7.50 | 1M |
-| [Gemini 4 Carbon](https://teamorouter.com/zh/models/gemini-4-carbon) | `gemini-4-carbon` | $2 | $10 | 1M |
+| [Gemini 4 Carbon](https://teamorouter.com/zh/models/gemini-4-carbon) | `gemini-4-carbon` | $4 | $20 | 1M |
 | [Gemini 3.1 Flash Lite Preview](https://teamorouter.com/zh/models/gemini-3.1-flash-lite-preview) | `gemini-3.1-flash-lite-preview` | $0.25 | $1.50 | 1M |
 | [Gemini 3 Pro Image](https://teamorouter.com/zh/models/gemini-3-pro-image) | `gemini-3-pro-image` | $2 | $120 | 66K |
-| [Gemini 4 Argon](https://teamorouter.com/zh/models/gemini-4-argon) | `gemini-4-argon` | $2 | $10 | 1M |
+| [Gemini 4 Argon](https://teamorouter.com/zh/models/gemini-4-argon) | `gemini-4-argon` | $4 | $20 | 1M |
 | [Nano Banana 2.1](https://teamorouter.com/zh/models/gemini-nano-banana-2.1) | `gemini-nano-banana-2.1` | $1.50 | $30 | 131K |
 | [Gemini 3.8 Flash](https://teamorouter.com/zh/models/gemini-3.8-flash) | `gemini-3.8-flash` | $0.75 | $3.75 | 1M |
 | [Gemini 3.7 Flash](https://teamorouter.com/zh/models/gemini-3.7-flash) | `gemini-3.7-flash` | $0.75 | $3.75 | 1M |
@@ -90,7 +91,7 @@ curl https://api.teamorouter.com/v1/chat/completions \
 注册 TeamoRouter 并创建 API Key，把 Base URL 换成 `https://api.teamorouter.com/v1`，Key 换成 TeamoRouter 的 Key，模型名填上表里的模型 ID。
 
 **需要 Google 账号或海外信用卡吗？**
-不需要。请求用 TeamoRouter 的 API Key 发到 TeamoRouter，充值支持支付宝、微信和银行卡。
+不需要。请求用 TeamoRouter 的 API Key 发到 TeamoRouter，充值支持支付宝、国际银行卡与企业对公转账。
 
 **能开发票、对公付款吗？**
 能。支持对公转账；增值税专票和普票在控制台按实际消耗申请，6% 税点由客户承担。合同由客户经理按企业情况确认。
@@ -107,4 +108,4 @@ curl https://api.teamorouter.com/v1/chat/completions \
 
 ---
 
-本仓库由 TeamoRouter 团队维护（更新于 2026-11-30），示例代码以 MIT 协议开源。
+本仓库由 TeamoRouter 团队维护（更新于 2026-12-25），示例代码以 MIT 协议开源。
